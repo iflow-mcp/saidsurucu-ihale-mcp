@@ -1,9 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "ihale-mcp"
+name = "iflow-mcp_saidsurucu-ihale-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP Server for Turkish Government Tenders (İhale)"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "fastmcp>=2.10.6",
     "httpx>=0.28.1",
@@ -12,3 +16,9 @@ dependencies = [
     "typing-extensions>=4.14.1",
     "fastapi>=0.116.1",
 ]
+
+[project.scripts]
+ihale-mcp = "ihale_mcp:main"
+
+[tool.setuptools]
+py-modules = ["ihale_mcp", "ihale_client", "ihale_models", "ilan_client"]
